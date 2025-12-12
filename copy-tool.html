@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quick Copy Tool</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 10px;
+}
+button {
+  margin: 6px 0;
+  padding: 12px 16px;
+  font-size: 16px;
+  width: 100%;
+  border-radius: 8px;
+}
+h2 {
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>My Quick Copy Buttons</h2>
+
+<button onclick="copyText('Haroon Rashed M')">Copy Name</button>
+<button onclick="copyText('haroon10rashed@gmail.com')">Copy Email</button>
+<button onclick="copyText('526990711')">Copy Phone</button>
+<button onclick="copyText('Sri Venkateshwara College of Engineering')">Copy College Name</button>
+<button onclick="copyText('Arista Construction System FZE')">Copy Company</button>
+<button onclick="copyText('Damac Suburbia, Jebel Ali Downtown, Dubai')">Copy Address</button>
+<button onclick="copyText('Mohamed Yousuf')">Copy Father Name</button>
+<button onclick="copyText('Yasmin Banu')">Copy Mother Name</button>
+<button onclick="copyText('Sri Ramakrishna Matriculation Higher Secondary School')">Copy School Name</button>
+
+<script>
+// Works on Android + iPhone (mobile-safe copy method)
+function copyText(text) {
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand('copy');
+  document.body.removeChild(temp);
+  alert("Copied: " + text);
+}
+</script>
+
+</body>
+</html>
